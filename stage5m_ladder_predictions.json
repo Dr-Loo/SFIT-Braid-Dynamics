@@ -1,0 +1,127 @@
+{
+ "stage": "SFIT Part V Stage 5M -- pre-registered epsilon-ladder for the two-channel record law",
+ "status": "FROZEN; must be committed and pushed to a public repository before the first arm is run",
+ "frozen_scripts": {
+  "stage5m_ladder_sim.py": "02016dffa2ddb4132221038a01e83964ef3126cbfefb19fb532e41c945f975fb",
+  "stage5m_ladder_score.py": "1a521a0d2d1df54c773b1043826420ef8a76486b074f34a4ec8d7c91af5d0614",
+  "stage5m_ladder_build.py": "27302eb08c95df7e2033524db4ef00654b596412bee7aa7f2c1b911f04b58d61"
+ },
+ "model": "x <- x + eps x(1-x)(Omega_1 - Omega_2) at every crossing of the exact Part I substrate; exit of (eta, 1-eta)",
+ "prediction": "h_eta(x0; theta) = [I_x0(th,th) - I_eta(th,th)] / [I_{1-eta}(th,th) - I_eta(th,th)], theta = nu_k/V_k",
+ "predictions": [
+  {
+   "r": 0.02,
+   "theta": 0.438914495428803,
+   "sigma_theta": 0.00037799026056465213,
+   "h_eta": 0.2076983237034811,
+   "sigma_h": 5.6029911237831084e-05,
+   "ideal_I_x0": 0.2717666495312067,
+   "born_finite": 0.13541666666666669,
+   "theta_source": "Stage 5J plain-loop output, r=0.02"
+  },
+  {
+   "r": 0.5,
+   "theta": 0.4724609171234193,
+   "sigma_theta": 0.0003116419390802292,
+   "h_eta": 0.20275993522043992,
+   "sigma_h": 4.5554696759657896e-05,
+   "ideal_I_x0": 0.2613307094571724,
+   "born_finite": 0.13541666666666669,
+   "theta_source": "Stage 5J primary output, r=0.5"
+  },
+  {
+   "r": 2.0,
+   "theta": 0.42641573818313494,
+   "sigma_theta": 0.0005455147640183318,
+   "h_eta": 0.20955569021103282,
+   "sigma_h": 8.12680993143362e-05,
+   "ideal_I_x0": 0.2758077844306444,
+   "born_finite": 0.13541666666666669,
+   "theta_source": "Stage 5J plain-loop output, r=2.0"
+  }
+ ],
+ "arms": [
+  {
+   "r": 0.02,
+   "eps": 0.05,
+   "eta": 0.02,
+   "x0": 0.15,
+   "C": 40000,
+   "seed": 5300
+  },
+  {
+   "r": 0.02,
+   "eps": 0.025,
+   "eta": 0.02,
+   "x0": 0.15,
+   "C": 40000,
+   "seed": 5301
+  },
+  {
+   "r": 0.02,
+   "eps": 0.0125,
+   "eta": 0.02,
+   "x0": 0.15,
+   "C": 40000,
+   "seed": 5302
+  },
+  {
+   "r": 0.5,
+   "eps": 0.05,
+   "eta": 0.02,
+   "x0": 0.15,
+   "C": 40000,
+   "seed": 5310
+  },
+  {
+   "r": 0.5,
+   "eps": 0.025,
+   "eta": 0.02,
+   "x0": 0.15,
+   "C": 40000,
+   "seed": 5311
+  },
+  {
+   "r": 0.5,
+   "eps": 0.0125,
+   "eta": 0.02,
+   "x0": 0.15,
+   "C": 40000,
+   "seed": 5312
+  },
+  {
+   "r": 2.0,
+   "eps": 0.05,
+   "eta": 0.02,
+   "x0": 0.15,
+   "C": 40000,
+   "seed": 5320
+  },
+  {
+   "r": 2.0,
+   "eps": 0.025,
+   "eta": 0.02,
+   "x0": 0.15,
+   "C": 40000,
+   "seed": 5321
+  },
+  {
+   "r": 2.0,
+   "eps": 0.0125,
+   "eta": 0.02,
+   "x0": 0.15,
+   "C": 40000,
+   "seed": 5322
+  }
+ ],
+ "tests": {
+  "z_definition": "z = (P_hat - h_eta) / sqrt(SE^2 + sigma_h^2), SE binomial over independent carriers",
+  "T1_primary": "for each r: |z| <= 3 at eps = 0.0125 (finite-eps bias at the smallest step is part of the tested claim)",
+  "T2_extrapolation": "for each r: weighted linear fit P(eps) = P0 + c1 eps over the 3 arms. If the fit's chi2 (1 dof) has p >= 0.01, then |P0 - h_eta| <= 3 sigma(P0) (sigma including sigma_h) is required; if p < 0.01 the linear model is rejected and T2 is INCONCLUSIVE for that r (reported, not FAIL)",
+  "T3_non_born": "for each arm: (P_hat - born_finite)/SE >= 5",
+  "validity": "every arm finished (unfinished = 0), frozen hashes/seeds/sizes match, one run per arm, runner-recorded commit of this file precedes the first arm and is present on the remote",
+  "outcome": "INVALID if validity fails; else FAIL if any T1 or T3 fails, or any scored T2 fails; else INCONCLUSIVE if any T2 is INCONCLUSIVE; else PASS",
+  "secondary_unscored": "quadratic-in-eps extrapolation; mean exit times; crossing totals"
+ },
+ "scope": "Tests the conditional Part V two-channel record law for this stochastic carrier at three r values. It does not prove the diffusion limit and says nothing about physical measurement probabilities."
+}

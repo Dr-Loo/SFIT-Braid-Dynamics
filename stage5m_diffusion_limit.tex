@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\renewcommand{\thetheorem}{5M}
+\renewcommand{\thelemma}{5M.\arabic{lemma}}
+\renewcommand{\thecorollary}{5M.\arabic{corollary}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\title{SFIT Part V, Stage 5M:\\ Two-channel diffusion limit of the over-strand carrier and its record law}
+\author{Luiz Puodzius\\ \small ORCID 0009-0009-3616-4115}
+\date{Draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider the Part~V over-strand carrier on its invariant two-channel face, driven by the stationary Part~I three-defect substrate at fixed $r>0$. We prove that the carrier, observed at renewal times on the time scale $t=\epsilon^2n$, converges weakly as $\epsilon\to0$ to the diffusion with generator
+\[
+\mathcal L h=\frac{A_R}{2}f^2h''+B_Rff'h',\qquad f(x)=x(1-x),\qquad A_R=3V_k,\qquad B_R=\frac{3V_k-2\nu}{2}.
+\]
+We assume $V_k>0$. The coefficients are fixed by the substrate alone: $A_R$ is the long-run variance of the per-renewal token difference, and $B_R$ combines the within-interval second-order term with the lag $\ge1$ correlations. Exit probabilities through interior thresholds converge to the Part~V finite-threshold Beta law $h_\eta(x_0;\theta)$ with $\theta=1-2B_R/A_R=\nu_k/V_k$. The proof works in the renewal clock and uses three ingredients: the Stage~5I Poisson solution as a first-order corrector, block ergodic averaging of the autonomous substrate, and well-posedness of the limiting martingale problem. It therefore needs no event-index mixing and avoids the open Palm-summability problem of Stage~5K. Born weights arise if and only if $\theta=1$, equivalently $V_k=\tfrac23\nu$. The three-channel case is not treated.
+\end{abstract}
+
+\section{Setting}
+
+The substrate is the stationary renewal chain $Y_n=(Z_n,q_{n+1})$ of Stages~5H--5K. It is ergodic, and its stationary law is unique. Fix two defects $a,b$ and let $c$ be the third. The Part~V carrier update at a crossing with token vector $\omega$ is
+\[
+x_i\mapsto x_i\big[1+\epsilon(\omega_i-\bar\omega)\big],\qquad \bar\omega=\sum_jx_j\omega_j.
+\]
+It preserves $\sum_ix_i=1$ and leaves the face $\{x_c=0\}$ invariant. On that face, with $x=x_a$, a crossing acts by $x\mapsto x+\epsilon f(x)\xi$, where $\xi=\omega_a-\omega_b$. Crossings involving $c$ still contribute through $\omega_a$ or $\omega_b$.
+
+Let interval $n$ contain $J_n\le3$ crossings with ordered increments $\xi_{n,1},\dots,\xi_{n,J_n}\in\{0,\pm1,\pm2\}$. Put
+\[
+U_n=\sum_i\xi_{n,i}=R_{n,a}-R_{n,b},\qquad S_n=\sum_i\xi_{n,i}^2,\qquad Q_n=\sum_{i<i'}\xi_{n,i}\xi_{n,i'}=\tfrac12\big(U_n^2-S_n\big).
+\]
+Each of $U_n$, $S_n$ and $Q_n$ is a bounded function of $Y_n$: write $U_n=u(Y_n)$ and so on. Let $X_n$ be the carrier at renewal $n$. Then $X_{n+1}=\Phi_\epsilon(X_n;Y_n)$, the composition of the $J_n$ crossing maps. We take $X_0=x_0\in(0,1)$ deterministic and the substrate stationary, and put $x^\epsilon(t)=X_{\lfloor t/\epsilon^2\rfloor}$.
+
+\section{Lemmas}
+
+\begin{lemma}[Composition]\label{lem:comp}
+For $\epsilon\le1/4$ the carrier stays in $(0,1)$, and
+\[
+X_{n+1}=X_n+\epsilon f(X_n)U_n+\epsilon^2(ff')(X_n)Q_n+\epsilon^3\varrho_n,\qquad|\varrho_n|\le K,
+\]
+with $K$ independent of $n$, of $x\in[0,1]$ and of the substrate.
+\end{lemma}
+\begin{proof}
+A single map satisfies $x+\epsilon f(x)\xi\in(0,1)$ whenever $x\in(0,1)$ and $\epsilon|\xi|\le\tfrac12$. Composing two maps gives
+\[
+x+\epsilon f\xi_1+\epsilon f(x+\epsilon f\xi_1)\xi_2=x+\epsilon f(\xi_1+\xi_2)+\epsilon^2ff'\xi_1\xi_2+O(\epsilon^3).
+\]
+The $O(\epsilon^3)$ term is bounded by $\sup|f''|\,f^2|\xi|^3$. Induction over at most three maps, with $|\xi|\le2$ and the polynomial $f$, gives the claim. The second-order term $Q_n$ does not depend on the order of the crossings within the interval.
+\end{proof}
+
+\begin{lemma}[Coefficients]\label{lem:coef}
+$\E U_0=0$. The series $A_R:=\sum_{\ell\in\mathbb Z}\Cov(U_0,U_\ell)$ and $\sum_{\ell\ge1}\E[U_0U_\ell]$ converge absolutely, and
+\[
+A_R=3V_k,\qquad \E S_0=2\nu,\qquad B_R:=\E Q_0+\sum_{\ell\ge1}\E[U_0U_\ell]=\frac{A_R-2\nu}{2}=\frac{3V_k-2\nu}2 .
+\]
+Hence $\theta:=1-2B_R/A_R=2\nu/(3V_k)=\nu_k/V_k$.
+\end{lemma}
+\begin{proof}
+$\E U_0=0$ follows from reflection (Stage~5K, Lemma~5K.1). By Stage~5I and Lemma~5K.3, $|\E[R_{n,k}\mid Y_0]|\le C\lambda^n$ for each $k$, which gives absolute convergence of every cross-covariance series.
+
+The tokens at a crossing sum to zero, so $\sum_kR_{n,k}=0$ pathwise. With exchangeability, the long-run covariance matrix of $(R_{\cdot,1},R_{\cdot,2},R_{\cdot,3})$ has diagonal $V_k$ and off-diagonal entries $-V_k/2$. Hence $A_R=2V_k+V_k=3V_k$.
+
+A crossing of the pair $ab$ has $\xi^2=4$; a crossing of $ac$ or $bc$ has $\xi^2=1$. By exchangeability each pair contributes $\nu/3$ crossings per renewal, so $\E S_0=(4+1+1)\nu/3=2\nu$.
+
+Finally, $A_R=\E U_0^2+2\sum_{\ell\ge1}\E U_0U_\ell$ and $\E Q_0=\tfrac12(\E U_0^2-\E S_0)$, so $2B_R=A_R-\E S_0$. The last statement uses $\nu_k=\tfrac23\nu$ from Stage~5K.
+\end{proof}
+
+\begin{lemma}[Corrector]\label{lem:corr}
+$g=\sum_{j\ge0}P^ju$ is bounded, $u=g-Pg$, and $\E[u(Y_0)\,Pg(Y_0)]=\sum_{\ell\ge1}\E[U_0U_\ell]$.
+\end{lemma}
+\begin{proof}
+This is the Gordin construction of Stage~5K, Lemma~5K.4, applied to $u=\mathsf r_a-\mathsf r_b$. Since $Pg=\sum_{j\ge1}P^ju$ converges uniformly, $\E[u\,P^ju]=\E[U_0U_j]$ can be summed term by term.
+\end{proof}
+
+\section{Main result}
+
+\begin{theorem}[Two-channel diffusion limit]\label{thm}
+Fix $r>0$ and assume $V_k>0$. Then $x^\epsilon\Rightarrow x$ in $D([0,\infty),[0,1])$ as $\epsilon\to0$, where $x$ is the unique solution, started at $x_0$, of the martingale problem for $\mathcal L$, equivalently of
+\[
+dx=B_R\,f(x)f'(x)\,dt+\sqrt{A_R}\,f(x)\,dW .
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $h\in C^3_c(\mathbb R)$ and let $\mathcal G_n=\sigma(Y_0,\dots,Y_n)$. Since $X_0$ is deterministic, $X_{n+1}$ is $\mathcal G_n$-measurable.
+
+\emph{Step 1: corrector.} Put $\phi_n=h(X_n)+\epsilon\,(fh')(X_n)\,g(Y_n)$. By Lemma~\ref{lem:comp} and Taylor's theorem,
+\[
+h(X_{n+1})-h(X_n)=\epsilon fh'U_n+\epsilon^2\big(ff'h'Q_n+\tfrac12f^2h''U_n^2\big)+O(\epsilon^3).
+\]
+For the corrector term, $\E[g(Y_{n+1})\mid\mathcal G_n]=Pg(Y_n)$ and $Pg-g=-u$. Hence
+\[
+\E\big[\epsilon(fh')(X_{n+1})g(Y_{n+1})-\epsilon(fh')(X_n)g(Y_n)\,\big|\,\mathcal G_n\big]=-\epsilon fh'U_n+\epsilon^2(fh')'f\,U_n\,Pg(Y_n)+O(\epsilon^3).
+\]
+Adding the two and using $(fh')'f=ff'h'+f^2h''$:
+\[
+\E[\phi_{n+1}-\phi_n\mid\mathcal G_n]=\epsilon^2\big[(ff'h')(X_n)\,\alpha(Y_n)+(f^2h'')(X_n)\,\beta(Y_n)\big]+O(\epsilon^3),
+\]
+where $\alpha=Q+u\,Pg$ and $\beta=\tfrac12u^2+u\,Pg$. All $O(\cdot)$ terms are uniform, because $h\in C^3_c$, $f$ is a polynomial on $[0,1]$, and $g$ is bounded. By Lemmas~\ref{lem:coef} and~\ref{lem:corr}, $\E_\pi\alpha=B_R$ and $\E_\pi\beta=\tfrac12\E U_0^2+\sum_{\ell\ge1}\E U_0U_\ell=\tfrac12A_R$.
+
+\emph{Step 2: averaging.} Let $G\in C^1$ be bounded and $\gamma\in\{\alpha,\beta\}$. We claim
+\[
+\sup_{t\le T}\Big|\epsilon^2\sum_{n<t/\epsilon^2}G(X_n)\big(\gamma(Y_n)-\E_\pi\gamma\big)\Big|\to0\quad\text{in }L^1 .
+\]
+Cut $[0,T/\epsilon^2)$ into blocks of length $K=\lceil\epsilon^{-1/2}\rceil$. Within a block, $|X_n-X_{n_0}|\le C\epsilon K$, so replacing $G(X_n)$ by its value at the block start costs at most $C'\epsilon^2K\cdot\epsilon K$ per block. With the value frozen, a block contributes at most $\epsilon^2\|G\|\,|\sum_{\rm block}(\gamma-\E\gamma)|$. The substrate is stationary and autonomous (it is not affected by the carrier), so every block sum has the same law, and $\E|\sum_{\rm block}(\gamma-\E\gamma)|=K\delta(K)$ with $\delta(K)\to0$ by the $L^1$ ergodic theorem. Summing over $T/(\epsilon^2K)$ blocks gives a bound $T\|G\|\delta(K)+C''T\epsilon K\to0$. This step needs no regularity of $\alpha$ or $\beta$ beyond boundedness.
+
+\emph{Step 3: identification.} Combining Steps~1 and~2,
+\[
+h(x^\epsilon(t))-h(x_0)-\int_0^t\mathcal Lh(x^\epsilon(s))\,ds=\mathcal M^\epsilon_t+\mathcal E^\epsilon_t,
+\]
+where $\mathcal M^\epsilon$ is a martingale (the compensated sum of $\phi_{n+1}-\phi_n$) and $\sup_{t\le T}|\mathcal E^\epsilon_t|\to0$ in $L^1$. The error $\mathcal E^\epsilon$ collects the $O(\epsilon)$ corrector, the $O(\epsilon^3)\cdot\epsilon^{-2}$ remainders, the averaging error and the Riemann-sum error. The state space $[0,1]$ is compact and $C^3_c$ is an algebra that separates points, so these approximate martingale relations give relative compactness of $\{x^\epsilon\}$ (Ethier--Kurtz, Ch.~3, Thm~9.4). They also show that every limit point solves the martingale problem for $\mathcal L$ (Ethier--Kurtz, Ch.~4, Thm~8.10).
+
+\emph{Step 4: uniqueness.} After a smooth extension outside $[0,1]$, the coefficients $B_Rff'$ and $\sqrt{A_R}f$ are Lipschitz. The SDE is therefore pathwise unique, and the martingale problem is well posed (Ethier--Kurtz, Ch.~5, Thm~3.6 and Prop.~3.5; Stroock--Varadhan). The solution stays in $[0,1]$ because $f(0)=f(1)=0$. Hence the whole family converges.
+\end{proof}
+
+\begin{corollary}[Finite-threshold record law]\label{cor:rec}
+Let $0<\eta<x_0<1-\eta$ and let $\tau^\epsilon$ be the first renewal at which $X_n\notin(\eta,1-\eta)$. Then
+\[
+\Prob\big(X_{\tau^\epsilon}\ge1-\eta\big)\longrightarrow h_\eta(x_0;\theta)=\frac{I_{x_0}(\theta,\theta)-I_\eta(\theta,\theta)}{I_{1-\eta}(\theta,\theta)-I_\eta(\theta,\theta)},\qquad\theta=\frac{\nu_k}{V_k}.
+\]
+As $\eta\to0$ the limit law tends to $I_{x_0}(\theta,\theta)$. It equals the Born value $(x_0-\eta)/(1-2\eta)$ for all $x_0$ if and only if $\theta=1$, that is $V_k=\tfrac23\nu$, that is $\Gamma_{kk}=0$.
+\end{corollary}
+\begin{proof}
+On $[\eta,1-\eta]$ we have $f\ge f(\eta)>0$, so the limit diffusion is non-degenerate there. Each threshold is therefore regular: almost surely the path crosses a level immediately after reaching it. So the exit time and exit side are almost surely continuous functionals at the limit path, and the continuous-mapping theorem applies. The prelimit overshoot is $O(\epsilon)$.
+
+Exit times are tight. $\{\text{path stays in }[\eta,1-\eta]\text{ on }[0,T]\}$ is closed, so $\limsup_\epsilon\Prob(\tau^\epsilon\epsilon^2>T)$ is at most the probability that the limit stays inside up to time $T$. That probability tends to $0$ as $T\to\infty$, uniformly over starting points in $[\eta,1-\eta]$.
+
+The exit probability of the limit solves $\mathcal Lh=0$ with $h(\eta)=0$ and $h(1-\eta)=1$. Its scale density is
+\[
+h'\propto\exp\Big(-\int\frac{2B_Rf'}{A_Rf}\Big)=f^{-2B_R/A_R}=[x(1-x)]^{\theta-1}.
+\]
+Integrating gives the stated formula. For $\theta>0$ the density is integrable at $0$ and $1$, which gives the $\eta\to0$ limit. The scale density is constant if and only if $\theta=1$.
+\end{proof}
+
+\section{Remarks and scope}
+
+\begin{remark}[Mechanism]
+The drift $B_R$ has two sources: the order-independent within-interval term $\E Q_0$, and the correlation term $\sum_{\ell\ge1}\E U_0U_\ell$. The identity $A_R-2B_R=\E S_0=2\nu$ says that the departure from Born is governed by how the integrated variance $A_R$ compares with the instantaneous squared-token rate $2\nu$. This is the renewal-clock form of $\theta=\E^0\Omega_0^2/D^{\rm all}_k$ in Stage~5K.
+\end{remark}
+
+\begin{remark}[Why the renewal clock]
+Working at renewal times uses only the Stage~5I conditional decay (through $g$) and stationarity (through the ergodic theorem). The event-clock route would need mixing in event index, the open Palm problem of Stage~5K. The record law is clock-independent, because time changes do not alter exit probabilities.
+\end{remark}
+
+\paragraph{Numerical status.} An exploratory comparison with the real substrate agrees with $h_\eta$ at $r=0.5$ and $\epsilon=0.05$ to within $0.2\sigma$. It deviates from the Born reference by 15--28 nominal standard errors across the tested arms, with a small same-sign excess at larger $\epsilon$ and at $r=2$. A pre-registered $\epsilon$-ladder with $\epsilon\in\{0.05,0.025,0.0125\}$ at $r\in\{0.02,0.5,2\}$ is frozen separately. Its outcome will be reported independently of this theorem.
+
+\paragraph{Scope.}
+\begin{itemize}
+\item The theorem is for fixed $r$, the two-channel face, a stationary substrate start and $V_k>0$. No convergence rate in $\epsilon$ is given.
+\item The three-channel record problem on the simplex is not treated, and nor is uniformity in $r$.
+\item The result concerns this stochastic carrier model. It is not a statement about physical measurement probabilities.
+\item Every step invokes a standard theorem. The argument has not yet been independently checked.
+\end{itemize}
+
+\paragraph{References.}
+\begin{itemize}
+\item S.~N.~Ethier and T.~G.~Kurtz, \emph{Markov Processes: Characterization and Convergence} (Wiley, 1986).
+\item H.~J.~Kushner, \emph{Approximation and Weak Convergence Methods for Random Processes} (MIT Press, 1984).
+\item D.~W.~Stroock and S.~R.~S.~Varadhan, \emph{Multidimensional Diffusion Processes} (Springer, 1979).
+\item M.~I.~Gordin, Soviet Math.\ Dokl.\ 10 (1969) 1174--1176.
+\item Stage~5I: doi:10.5281/zenodo.24484714.
+\item Stage~5K: doi:10.5281/zenodo.24576898.
+\end{itemize}
+
+\end{document}
