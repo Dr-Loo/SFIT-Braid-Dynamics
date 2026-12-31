@@ -1,0 +1,29 @@
+{
+ "study": "SFIT Part V, Stage 5M: Preregistered High-Precision Validation of the Two-Channel Record Law and Diffusion Strength at r = 2",
+ "repository": "https://github.com/Dr-Loo/SFIT-Braid-Dynamics",
+ "hash_convention": "SHA-256 of file bytes after removing a leading UTF-8 byte-order mark and normalizing CRLF to LF",
+ "commits": {
+  "scripts_committed": "f560ba1d7eee7e810e00290c0eaadd3c42b3520c",
+  "plan_last_modified_before_run": "7b23f50d259641b81d2458a1bf43598402625db2",
+  "superseded_draft_removed": "291a645730fe6e5357253d44aedea5130ba1666d",
+  "results": "6a45f41bcc21fea0b0b9017759eaa296e81e2760"
+ },
+ "run": {
+  "start": "2026-12-30T18:08:42-05:00",
+  "resumes": 0,
+  "carriers_finished": 480000,
+  "overall": "PASS"
+ },
+ "files": {
+  "stage5m_r2_plan.json": "b7e336fde97cd2d0a1eadd2e1a1b17042d9ab0dd1f1bf142742883e96340e221",
+  "stage5m_r2_substrate.py": "433fc5ef3dd2ae123d94ef697f0291c30fb8dd2c430e75a91c326236f8e40427",
+  "stage5m_r2_sim.py": "d0ad54a86dd16121b36ecc5c50eb646bbca1a688afaf7fc2d3c87507ac246ad3",
+  "stage5m_r2_score.py": "44c5a037c3ab600c65b842ce6c9eb712a4b97130fba5c326f74b044bd69dec33",
+  "stage5m_r2_build.py": "10d472379f3dc9ef5acfd04033275beb279cff7f8c968183802761d3248860ce",
+  "run_stage5m_r2.ps1": "16827d4769a1245e63d560a4154510af35f73d583a703c0c0b6f8149966cdaad",
+  "stage5m_r2_stageA.jsonl": "5060495ba7f7ea0a3d4deda0eb3f11879d1f47c70b1fcd1d642ff83def8279eb",
+  "stage5m_r2_output.jsonl": "1da0af2e54f4bc06cde1187fe48994a1fc8ff073376f76fb1a4cd02c85abb53d",
+  "stage5m_r2_runlog.json": "b7605019f4118bd06a7e857ca240f7435a8c58e41b94baac74bc84d2f2393fc9",
+  "stage5m_r2_score_output.json": "c45dab8062982dc2afafc203bac1f5f7837f3e80a74c7ab8d03b2aec9e70ca84"
+ }
+}
